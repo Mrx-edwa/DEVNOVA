@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DEVNOVA — Trámites y Servicios</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236d5efc'/><text x='50' y='68' font-size='58' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>D</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #0f1115;
+    --bg-soft: #1a1d24;
+    --card: #1f232b;
+    --text: #ffffff;
+    --text-soft: #a1a1aa;
+    --border: #2d333f;
+    --primary: #6d5efc;
+    --accent: #00d4a8;
+    --wa: #25d366;
+    --radius: 12px;
+    --transition: 0.3s ease;
+  }
+
+  [data-theme="light"] {
+    --bg: #f6f8fc;
+    --bg-soft: #eef2f9;
+    --card: #ffffff;
+    --text: #0d1321;
+    --text-soft: #4a5568;
+    --border: #e2e8f0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    transition: background var(--transition), color var(--transition);
+  }
+  
+  h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  .container { width: min(1000px, 92%); margin-inline: auto; }
+
+  /* NAVBAR */
+  header.nav {
+    position: sticky; top: 0; z-index: 200;
+    backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 0; gap: 20px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 700; font-size: 1.35rem;
+  }
+  .logo-mark {
+    width: 38px; height: 38px;
+    display: grid; place-items: center;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white;
+  }
+  .logo span.dev { color: var(--text); }
+  .logo span.nova { color: var(--primary); }
+  
+  .theme-toggle {
+    width: 58px; height: 32px; border-radius: 50px;
+    border: 1px solid var(--border); background: var(--bg-soft);
+    cursor: pointer; position: relative; display: flex; align-items: center;
+    padding: 3px;
+  }
+  .theme-toggle .knob {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--card); display: grid; place-items: center;
+    font-size: 13px; transition: transform var(--transition);
+    transform: translateX(0);
+  }
+  [data-theme="dark"] .theme-toggle .knob { transform: translateX(26px); }
+
+  /* HERO */
+  .hero { padding: 40px 0 60px; text-align: center; }
+  .hero h1 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700; margin-bottom: 12px; letter-spacing: -0.02em;
+  }
+  .hero p {
+    color: var(--text-soft); font-size: 1.05rem; margin-bottom: 40px;
+  }
+
+  /* ===================== CUADRÍCULA ESTILO APP ===================== */
+  .app-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 60px;
+  }
+
+  .app-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+
+  .app-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px -10px rgba(0,0,0,0.5);
+  }
+
+  /* Contenedor de la imagen adaptado para TODOS los logos */
+  .app-img {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Cuadrado perfecto */
+    position: relative;
+    overflow: hidden;
+    background: #ffffff; /* Fondo blanco para resaltar los logos oficiales */
+    padding: 24px; /* Margen interno para que la imagen respire */
+    display: grid;
+    place-items: center;
+  }
+
+  .app-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Evita que la imagen se recorte y mantiene proporciones */
+    transition: transform 0.4s ease;
+  }
+
+  .app-card:hover .app-img img {
+    transform: scale(1.08); /* Efecto de zoom al pasar el mouse */
+  }
+
+  /* Quitamos el degradado oscuro porque ahora el fondo es blanco */
+  .app-img::after {
+    display: none;
+  }
+
+  /* Texto inferior estilo app */
+  .app-title {
+    padding: 14px 10px;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: #191c22;
+    color: #e4e4e7;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.2s, color 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  [data-theme="light"] .app-title {
+    background: #f1f5f9;
+    color: #1e293b;
+  }
+
+  .app-card:hover .app-title {
+    background: var(--primary);
+    color: white;
+  }
+
+  .app-title svg {
+    width: 16px; height: 16px;
+    color: var(--wa);
+    transition: color 0.2s;
+    flex-shrink: 0;
+  }
+  .app-card:hover .app-title svg {
+    color: white;
+  }
+
+  /* Centrar la última tarjeta si el total es impar */
+  .app-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - 8px); /* Ocupa el ancho de una columna */
+    margin: 0 auto;
+  }
+
+  /* Botón scroll top */
+  .scroll-top {
+    position: fixed; bottom: 26px; right: 26px;
+    width: 48px; height: 48px; border-radius: 14px;
+    background: var(--primary); color: #fff;
+    border: none; cursor: pointer;
+    display: grid; place-items: center; font-size: 1.3rem;
+    opacity: 0; visibility: hidden; transform: translateY(20px);
+    transition: all 0.35s; z-index: 150;
+  }
+  .scroll-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+
+  @media (max-width: 480px) {
+    .app-grid { gap: 10px; }
+    .app-title { font-size: 0.75rem; padding: 10px 4px; gap: 4px; }
+    .app-img { padding: 12px; }
+    .hero h1 { font-size: 1.6rem; }
+    
+    /* En móvil la última tarjeta ocupa todo el ancho */
+    .app-card:last-child:nth-child(odd) {
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-mark">D</div>
+      <span><span class="dev">DEV</span><span class="nova">NOVA</span></span>
+    </a>
+    <div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+        <div class="knob" id="themeKnob">🌙</div>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO Y CUADRÍCULA -->
+<section class="hero container">
+  <h1>Elige el trámite que necesitas</h1>
+  <p>Toca una tarjeta para solicitar información por WhatsApp.</p>
+
+  <div class="app-grid">
+    
+    <!-- 1. RENIEC -->
+    <a href="https://wa.me/51987818586?text=Hola%2C%20necesito%20informaci%C3%B3n%20sobre%20tr%C3%A1mites%20de%20RENIEC" target="_blank" rel="noopener" class="app-card">
+      <div class="app-img">
+        <img src="1.jpg" alt="RENIEC">
+      </div>
+      <div class="app-title">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.1-1.2-.5-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.8.5-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.2-1.3C8.6 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+        RENIEC
+      </div>
+    </a>
+
+    <!-- 2. SUNAT -->
+    <a href="https://wa.me/51987818586?text=Hola%2C%20necesito%20informaci%C3%B3n%20sobre%20tr%C3%A1mites%20de%20SUNAT" target="_blank" rel="noopener" class="app-card">
+      <div class="app-img">
+        <img src="2.png" alt="SUNAT">
+      </div>
+      <div class="app-title">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.1-1.2-.5-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.8.5-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.2-1.3C8.6 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+        SUNAT
+      </div>
+    </a>
+
+    <!-- 3. PODER JUDICIAL -->
+    <a href="https://wa.me/51987818586?text=Hola%2C%20necesito%20informaci%C3%B3n%20sobre%20tr%C3%A1mites%20del%20Poder%20Judicial" target="_blank" rel="noopener" class="app-card">
+      <div class="app-img">
+        <img src="3.jpeg" alt="Poder Judicial">
+      </div>
+      <div class="app-title">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.1-1.2-.5-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.8.5-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.2-1.3C8.6 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+        PODER JUDICIAL
+      </div>
+    </a>
+
+    <!-- 4. MINISTERIO PÚBLICO -->
+    <a href="https://wa.me/51987818586?text=Hola%2C%20necesito%20informaci%C3%B3n%20sobre%20tr%C3%A1mites%20del%20Ministerio%20P%C3%BAblico" target="_blank" rel="noopener" class="app-card">
+      <div class="app-img">
+        <img src="4.png" alt="Ministerio Público">
+      </div>
+      <div class="app-title">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.1-1.2-.5-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.8.5-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.2-1.3C8.6 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+        MIN. PÚBLICO
+      </div>
+    </a>
+
+    <!-- 5. MINISTERIO DE EDUCACIÓN -->
+    <a href="https://wa.me/51987818586?text=Hola%2C%20necesito%20informaci%C3%B3n%20sobre%20tr%C3%A1mites%20del%20Ministerio%20de%20Educaci%C3%B3n" target="_blank" rel="noopener" class="app-card">
+      <div class="app-img">
+        <img src="5.png" alt="Ministerio de Educación">
+      </div>
+      <div class="app-title">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.1-1.2-.5-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.8.5-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.2-1.3C8.6 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+        MIN. EDUCACIÓN
+      </div>
+    </a>
+
+    <!-- 6. SENTINEL -->
+    <a href="https://wa.me/51987818586?text=Hola%2C%20necesito%20informaci%C3%B3n%20sobre%20los%20servicios%20de%20SENTINEL" target="_blank" rel="noopener" class="app-card">
+      <div class="app-img">
+        <img src="6.png" alt="Sentinel">
+      </div>
+      <div class="app-title">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.1-1.2-.5-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.8.5-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.2-1.3C8.6 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+        SENTINEL
+      </div>
+    </a>
+
+    <!-- 7. SUNEDU -->
+    <a href="https://wa.me/51987818586?text=Hola%2C%20necesito%20informaci%C3%B3n%20sobre%20tr%C3%A1mites%20de%20SUNEDU" target="_blank" rel="noopener" class="app-card">
+      <div class="app-img">
+        <img src="7.jpeg" alt="SUNEDU">
+      </div>
+      <div class="app-title">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.1-1.2-.5-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.8.5-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.2-1.3C8.6 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+        SUNEDU
+      </div>
+    </a>
+
+    <!-- 8. MTC -->
+    <a href="https://wa.me/51987818586?text=Hola%2C%20necesito%20informaci%C3%B3n%20sobre%20tr%C3%A1mites%20del%20MTC" target="_blank" rel="noopener" class="app-card">
+      <div class="app-img">
+        <img src="8.jpeg" alt="MTC">
+      </div>
+      <div class="app-title">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.1-1.2-.5-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.8.5-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.2-1.3C8.6 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+        MTC
+      </div>
+    </a>
+
+    <!-- 9. INSTITUTO NACIONAL PENITENCIARIO -->
+    <a href="https://wa.me/51987818586?text=Hola%2C%20necesito%20informaci%C3%B3n%20sobre%20tr%C3%A1mites%20del%20Instituto%20Nacional%20Penitenciario" target="_blank" rel="noopener" class="app-card">
+      <div class="app-img">
+        <img src="9.jpeg" alt="INPE">
+      </div>
+      <div class="app-title">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.1-1.2-.5-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.8.5-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.2-1.3C8.6 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+        INST. PENITENCIARIO
+      </div>
+    </a>
+
+    <!-- 10. POLICÍA NACIONAL DEL PERÚ -->
+    <a href="https://wa.me/51987818586?text=Hola%2C%20necesito%20informaci%C3%B3n%20sobre%20tr%C3%A1mites%20de%20la%20Polic%C3%ADa%20Nacional%20del%20Per%C3%BA" target="_blank" rel="noopener" class="app-card">
+      <div class="app-img">
+        <img src="10.jpg" alt="Policía Nacional del Perú">
+      </div>
+      <div class="app-title">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.1-1.2-.5-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.8.5-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.2-1.3C8.6 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+        POLICÍA NACIONAL
+      </div>
+    </a>
+
+    <!-- 11. MIGRACIONES -->
+    <a href="https://wa.me/51987818586?text=Hola%2C%20necesito%20informaci%C3%B3n%20sobre%20tr%C3%A1mites%20de%20Migraciones" target="_blank" rel="noopener" class="app-card">
+      <div class="app-img">
+        <img src="11.jpg" alt="Migraciones">
+      </div>
+      <div class="app-title">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.1-1.2-.5-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.8.5-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.2-1.3C8.6 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+        MIGRACIONES
+      </div>
+    </a>
+
+    <!-- 12. DOXEAR -->
+    <a href="https://wa.me/51987818586?text=Hola%2C%20necesito%20informaci%C3%B3n%20sobre%20el%20servicio%20de%20Doxear" target="_blank" rel="noopener" class="app-card">
+      <div class="app-img">
+        <img src="12.png" alt="Doxear">
+      </div>
+      <div class="app-title">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.1-1.2-.5-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.8.5-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.2-1.3C8.6 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+        DOXEAR
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- Botón scroll top -->
+<button class="scroll-top" id="scrollTop" aria-label="Volver arriba">↑</button>
+
+<script>
+  /* ===================== TEMA CLARO/OSCURO ===================== */
+  const html = document.documentElement;
+  const toggle = document.getElementById('themeToggle');
+  const knob = document.getElementById('themeKnob');
+
+  const saved = localStorage.getItem('devnova-theme') || 'dark';
+  setTheme(saved);
+
+  toggle.addEventListener('click', () => {
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    localStorage.setItem('devnova-theme', next);
+  });
+
+  function setTheme(theme) {
+    html.setAttribute('data-theme', theme);
+    knob.textContent = theme === 'dark' ? '🌙' : '☀️';
+  }
+
+  /* ===================== SCROLL TOP ===================== */
+  const scrollTop = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    scrollTop.classList.toggle('show', window.scrollY > 300);
+  });
+  scrollTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>
